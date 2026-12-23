@@ -64,7 +64,7 @@ class Dht22 extends driver.Driver:
     // range.
     byte1 := data[TEMPERATURE-INDEX_]
     temperature10/int := ?
-    if (byte1 & 0x80 == 0) or (byte1 & 0x40 == 1):
+    if (byte1 & 0x80 == 0) or (byte1 & 0x40 != 0):
       // The temperature is positive or the sensor uses 2's complement.
       temperature10 = BIG-ENDIAN.int16 data TEMPERATURE-INDEX_
     else:
