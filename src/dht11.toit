@@ -55,7 +55,11 @@ class Dht11 extends driver.Driver:
     super pin --max-retries=max-retries
 
   parse-temperature_ data/ByteArray -> float:
-    return data[TEMPERATURE-INTEGRAL-PART_].to-float + data[TEMPERATURE-DECIMAL-PART_] * 0.1
+    // The first bit of the decimal part is the sign of the whole temperature.
+    // Only newer DHT11 sensors and the DHT12 can measure negative temperatures.
+    decimal := data[TEMPERATURE-DECIMAL-PART_]
+    temperature := data[TEMPERATURE-INTEGRAL-PART_].to-float + (decimal & 0x7F) * 0.1
+    return decimal & 0x80 == 0 ? temperature : -temperature
 
   parse-humidity_ data/ByteArray -> float:
     return data[HUMIDITY-INTEGRAL-PART_].to-float + data[HUMIDITY-DECIMAL-PART_] * 0.1
